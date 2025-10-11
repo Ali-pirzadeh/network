@@ -74,14 +74,14 @@ function Product() {
         {disPlay.map((product) => (
           <CardProduct key={product.id} data={product} />
         ))}
-        <CardAddProduct onClick={() => setShow(true)} />
+        <CardAddProduct onClick={() => setShow(true)}/>
       </div>
       <div
         className={`fixed right-0 top-0 h-full w-[400px] bg-white shadow-2xl border-l border-gray-200 z-50 transform transition-transform duration-300 ${
           show ? "translate-x-0" : " translate-x-full"
         }`}
       >
-        <div>
+        <div className="relative h-full overflow-y-auto">
           <button
             onClick={closeHandeler}
             className="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-2xl"
