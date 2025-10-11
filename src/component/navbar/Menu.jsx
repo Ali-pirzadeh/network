@@ -11,7 +11,13 @@ function Menu({ query, setQuery }) {
       if (type === "category") {
         return { ...prev, category: value, brand: "" };
       } else if (type === "brand") {
-        return { ...prev, brand: value };
+        let autoCategory = prev.category;
+        if (!autoCategory) {
+          if (value === "tvt" || value === "dahua") {
+            autoCategory = "camera";
+          }
+        }
+        return { ...prev, brand: value, category: autoCategory };
       }
       return prev;
     });
