@@ -1,58 +1,68 @@
-import React from 'react'
-import SearchBox from '../searchBox/SearchBox';
+import React from "react";
 
-function Menu({ query , setQuery}) {
+function Menu({ query, setQuery }) {
+  const clickHandler = (event) => {
+    const { tagName, dataset } = event.target;
+    if (tagName !== "LI") return;
 
-  const clickHander = (event) => {
-    const { tagName } = event.target;
-    console.log(tagName);
-    const category = event.target.innerText.toLowerCase();
-    const brand = event.target.innerText.toLowerCase();
-    console.log("brand ", brand);
-    console.log("category", category);
-    if (tagName !== "LI") return
-    setQuery((query) => ({ ...query, category, brand }))
-  }
+    const { type, value } = dataset;
+
+    setQuery((prev) => {
+      if (type === "category") {
+        return { ...prev, category: value, brand: "" };
+      } else if (type === "brand") {
+        return { ...prev, brand: value };
+      }
+      return prev;
+    });
+  };
+
   return (
     <div>
       <ul
-        onClick={clickHander}
-        className="relative  transition-all duration-100 flex gap-25"
+        onClick={clickHandler}
+        className="relative flex gap-8 transition-all duration-150"
       >
         <li
-          className={`flex gap-3 items-center text-sm transition-all duration-100 cursor-pointer group ${
+          data-type="category"
+          data-value="camera"
+          className={`relative flex gap-3 items-center text-sm cursor-pointer group ${
             query.category === "camera"
               ? "text-black border-b-2 border-black"
               : "text-gray-500 hover:text-black hover:border-b-2 hover:border-gray-400"
           }`}
         >
           دوربین مداربسته
-          <ul
-            onClick={clickHander}
-            className="absolute right-0 top-full hidden group-hover:block bg-white shadow-md p-3 rounded-lg min-w-55 transition-all duration-100 "
-          >
+
+          <ul className="absolute right-0 top-full hidden group-hover:block bg-white shadow-md p-3 rounded-lg min-w-[200px] transition-all duration-150 z-10">
             <li
-              className={`flex gap-3 items-center text-sm transition-all duration-100 cursor-pointer group ${
-                query.category === "camera" && query.brand === "tvt"
-                  ? "text-black border-b-2 border-black"
-                  : "text-gray-500 hover:text-black hover:border-b-2 hover:border-gray-400"
+              data-type="brand"
+              data-value="tvt"
+              className={`py-1 px-2 rounded-md cursor-pointer ${
+                query.brand === "tvt"
+                  ? "text-black font-medium bg-gray-100"
+                  : "text-gray-500 hover:text-black hover:bg-gray-50"
               }`}
             >
-              دوربین مداربسته تی وی تی
+              برند تی‌وی‌تی (TVT)
             </li>
             <li
-              className={`flex gap-3 items-center text-sm transition-all duration-100 cursor-pointer group ${
-                query.category === "camera" && query.brand === "dahua"
-                  ? "text-black border-b-2 border-black"
-                  : "text-gray-500 hover:text-black hover:border-b-2 hover:border-gray-400"
+              data-type="brand"
+              data-value="dahua"
+              className={`py-1 px-2 rounded-md cursor-pointer ${
+                query.brand === "dahua"
+                  ? "text-black font-medium bg-gray-100"
+                  : "text-gray-500 hover:text-black hover:bg-gray-50"
               }`}
             >
-              دوربین مداربسته داهوا
+              برند داهوا (Dahua)
             </li>
           </ul>
         </li>
         <li
-          className={`flex gap-3 items-center text-sm transition-all duration-100 cursor-pointer group ${
+          data-type="category"
+          data-value="modem"
+          className={`flex gap-3 items-center text-sm cursor-pointer ${
             query.category === "modem"
               ? "text-black border-b-2 border-black"
               : "text-gray-500 hover:text-black hover:border-b-2 hover:border-gray-400"
@@ -61,7 +71,9 @@ function Menu({ query , setQuery}) {
           تجهیزات دوربین مداربسته
         </li>
         <li
-          className={`flex gap-3 items-center text-sm transition-all duration-100 cursor-pointer group ${
+          data-type="category"
+          data-value="network"
+          className={`flex gap-3 items-center text-sm cursor-pointer ${
             query.category === "network"
               ? "text-black border-b-2 border-black"
               : "text-gray-500 hover:text-black hover:border-b-2 hover:border-gray-400"
@@ -74,4 +86,4 @@ function Menu({ query , setQuery}) {
   );
 }
 
-export default Menu
+export default Menu;

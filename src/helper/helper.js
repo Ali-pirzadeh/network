@@ -1,22 +1,21 @@
 const searchProduct = (products, search) => {
   if (!search) return products;
-  const searchProduct = products.filter((p) =>
-    p.title.toLowerCase().includes(search)
+  const normalizedSearch = search.toLowerCase().trim();
+  return products.filter((p) =>
+    p.title.toLowerCase().includes(normalizedSearch)
   );
-  return searchProduct;
 };
 
 const filterProduct = (products, category) => {
   if (!category) return products;
-  return products.filter(
-    (p) => p.category.toLowerCase() === category.toLowerCase()
-  );
+  const normalized = category.toLowerCase().trim();
+  return products.filter((p) => p.category.toLowerCase() === normalized);
 };
-
 
 const filterBrand = (products, brand) => {
   if (!brand) return products;
-  return products.filter((p) => p.brand.toLowerCase() === brand.toLowerCase());
+  const normalized = brand.toLowerCase().trim();
+  return products.filter((p) => p.brand.toLowerCase() === normalized);
 };
 
 const getInitialQuery = (searchParams) => {

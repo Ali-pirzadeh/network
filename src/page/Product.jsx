@@ -30,9 +30,8 @@ function Product() {
 
   useEffect(() => {
     setDisplay(products);
-    console.log("disPlay", disPlay);
     setQuery(getInitialQuery(searchParams));
-  }, [products]);
+  }, [products, searchParams]);
 
   useEffect(() => {
     setSearchParams(query);
@@ -40,14 +39,12 @@ function Product() {
     let finalProduct = searchProduct(products, query.search);
     finalProduct = filterProduct(finalProduct, query.category);
     finalProduct = filterBrand(finalProduct, query.brand);
-    console.log("query:", query);
-    console.log("finalProduct:", finalProduct);
     setDisplay(finalProduct);
-  }, [query]);
+  }, [query, products, setSearchParams]);
 
   
   const changeHandeler = (event) => {
-    setForm({ ...form, [event.target.name]: [event.target.value] });
+    setForm({ ...form, [event.target.name]: event.target.value })
   };
 
   const closeHandeler = () => {
